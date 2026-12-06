@@ -146,7 +146,14 @@
           "hour": 11,
           "corridor": "CO"
         }
-      ]
+      ],
+      "feedHour": 10
     }
+  },
+  "navidad": {
+    "activa": true,
+    "desde": "2026-12-07",
+    "hasta": "2026-12-31",
+    "posts": true
   }
 }

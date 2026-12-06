@@ -10,6 +10,7 @@ import { CORRIDORS, STORY_SETS, setForWeekday, buildStory } from "./templates.mj
 import { buildFeed, feedForWeekday, feedCaption } from "./feed.mjs";
 import { PHOTOS } from "./photos.mjs";
 import { renderPage, closeBrowser } from "./render.mjs";
+import { plan as navPlan, buildNavStory, buildNavFeed, navFeedCaption } from "./navidad.mjs";
 import { createPost, deletePost, whoami } from "./metricool.mjs";
 
 const cfg = JSON.parse(fs.readFileSync("config.json", "utf8"));
@@ -43,6 +44,11 @@ const todaySlots = ov.slots ?? cfg.slots.filter((s) => s.days.includes(weekday))
 const slot = todaySlots.find((s) => s.hour === now.h);
 const bsIndex = slot ? todaySlots.filter((s) => s.corridor === "BS").findIndex((s) => s.hour === slot.hour) : -1;
 
+// temporada de Navidad / fin de año (config.json → navidad): reemplaza 3 historias del día y suma 1 post de feed con la tasa en vivo
+const nav = navPlan(now.date, cfg, todaySlots, ov.closing, weekday);
+const navStory = nav && slot ? nav.stories[slot.hour] : null;
+const navFeed = nav?.feed && slot && nav.feed.hour === slot.hour ? nav.feed : null;
+
 function pickPhoto(tplKey, code, idx = 0) {
   const pool = Array.isArray(PHOTOS[tplKey]) ? PHOTOS[tplKey] : PHOTOS[tplKey][code];
   return pool[Math.floor(idx) % pool.length];
@@ -66,7 +72,12 @@ async function buildContext() {
     const fp = pickPhoto(fk, "BS");
     feed = { key: fk, x: { ...x, photo: fp.file, pos: fp.pos } };
   }
-  return { x, tplKey, feed };
+  let nfeed = null;
+  if (navFeed) {
+    const bs = CORRIDORS.BS, dbs = slot.corridor === "BS" ? data : await getSeries(bs.from, bs.to);
+    nfeed = { ...navFeed, x: { ...dbs, cor: bs } };
+  }
+  return { x, tplKey, feed, nfeed };
 }
 
 const sh = (c) => execSync(c, { stdio: "inherit" });
@@ -122,14 +133,20 @@ async function main() {
   const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
   if (state[key] && !DRY && !DRAFT) { console.log("Ya publicado:", key); return; }
 
-  const { x, tplKey, feed } = await buildContext();
+  const { x, tplKey, feed, nfeed } = await buildContext();
   const storyFile = `${key}_${slot.corridor}_story.jpg`;
-  await renderPage(buildStory(tplKey, x), { width: 1080, height: 1920, out: path.join("out", storyFile) });
+  await renderPage(navStory ? buildNavStory(navStory.kind, x, navStory.o) : buildStory(tplKey, x), { width: 1080, height: 1920, out: path.join("out", storyFile) });
+  if (navStory) console.log("🎄 Historia navideña:", navStory.kind, "·", nav.etiqueta);
   const files = [{ kind: "STORY", file: storyFile }];
   if (feed) {
     const feedFile = `${key}_${slot.corridor}_feed.jpg`;
     await renderPage(buildFeed(feed.key, feed.x), { width: 1080, height: 1350, out: path.join("out", feedFile) });
     files.push({ kind: "POST", file: feedFile, text: feedCaption(feed.x) });
+  }
+  if (nfeed) {
+    const feedFile = `${key}_${slot.corridor}_navfeed.jpg`;
+    await renderPage(buildNavFeed(nfeed.kind, nfeed.x, nfeed.o), { width: 1080, height: 1350, out: path.join("out", feedFile) });
+    files.push({ kind: "POST", file: feedFile, text: navFeedCaption(nfeed.x, nfeed.linea, hoursNote(weekday, slot.hour, ov.closing)) });
   }
   console.log("Generado:", files.map((f) => f.file).join(", "), "· plantilla", tplKey, "· tasa", x.cur, "de las", x.hh);
   if (DRY) { console.log("Modo prueba (--dry): no publico nada."); return; }
