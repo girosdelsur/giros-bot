@@ -9,6 +9,9 @@ on:
     - cron: "12 11-20 * * *"
     - cron: "24 11-20 * * *"
     - cron: "36 11-20 * * *"
+  # disparador externo puntual (Cloudflare, carpeta giros-worker): el cron de arriba queda solo de respaldo
+  repository_dispatch:
+    types: [tasa]
   workflow_dispatch:
     inputs:
       modo:
@@ -36,6 +39,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # lo último, para no repetir una franja que acaba de publicar otra ejecución
 
       - name: ¿Hay algo que publicar a esta hora?
         id: chk
