@@ -1,7 +1,7 @@
 // cierres.mjs — avisos de horario de fin de año (Navidad y Año Nuevo): cierres y horarios especiales.
 // Uso: node src/cierres.mjs  →  content/cierres/<fecha>_<pieza>.jpg
-// Datos confirmados por Giros del Sur (actualizados 8-dic-2026): 24-dic y 31-dic atienden hasta las 16:00; 25-dic cerrado; 26-dic (sáb) hasta las 12:00;
-// 1-ene cerrado; 2-ene (sáb) hasta las 12:00.
+// Datos confirmados por Giros del Sur (actualizados 21-dic-2026): 24-dic y 31-dic atienden hasta las 18:00; 25-dic cerrado; 26-dic (sáb) horario normal 08:30–16:00;
+// 1-ene cerrado; 2-ene (sáb) horario normal 08:30–16:00.
 import { H } from "./templates.mjs";
 import { renderPage, closeBrowser } from "./render.mjs";
 const { logo, cta, kicker, hl, orb, bgGreen, bgCream, bgGraf, icon, photo } = H;
@@ -56,21 +56,21 @@ function feed(p) {
 const TAGS = "#GirosDelSur #Remesas #EnviarDinero #RemesasInternacionales #Migrantes #EnvíoDeDinero #Chile #Venezuela";
 
 export const PIEZAS = [
-  { id: "2026-12-24_story-aviso-navidad", tipo: "story", tema: "green", pill: "AVISO DE HORARIO", fecha: "Jueves 24 de diciembre", titulo: "Hoy atendemos **hasta las 16:00**", texto: "Mañana, viernes 25, es Navidad y no operamos. Retomamos el sábado 26 de 08:30 a 12:00.", pildora: "Hoy hasta las 16:00", icono: "clock" },
-  { id: "2026-12-25_story-navidad", tipo: "story", tema: "graf", pill: "FERIADO EN CHILE", fecha: "Viernes 25 de diciembre", titulo: "Feliz **Navidad**", texto: "Hoy no operamos. Que la pases junto a los tuyos. Volvemos mañana, sábado 26, de 08:30 a 12:00.", pildora: "Volvemos sábado 08:30", icono: "heart" },
-  { id: "2026-12-25_feed-navidad", tipo: "feed", photo: "fer_navidad", pos: "50% 40%", pill: "FERIADO EN CHILE", fecha: "Viernes 25 de diciembre", titulo: "Feliz **Navidad**", cardTitulo: "Hoy **no operamos**", cardTexto: "Volvemos mañana, sábado 26 de diciembre, de 08:30 a 12:00.", motivo: "Desde Giros del Sur te deseamos una Navidad llena de unión y cariño junto a los tuyos.",
-    caption: `Feliz Navidad 🎄💚\n\nDesde Giros del Sur te deseamos una Navidad llena de unión y cariño junto a los tuyos.\n\nHoy viernes 25 de diciembre, feriado en Chile, no operamos. Volvemos mañana sábado 26 de 08:30 a 12:00.\n\n👉 Cotiza en girosdelsur.com\n\n${TAGS} #Navidad` },
-  { id: "2026-12-26_story-horario", tipo: "story", tema: "cream", pill: "HORARIO ESPECIAL", fecha: "Sábado 26 de diciembre", titulo: "Hoy atendemos **hasta las 12:00**", texto: "Estamos operativos de 08:30 a 12:00. Cotiza y envía con tiempo en girosdelsur.com.", pildora: "08:30 a 12:00", icono: "clock" },
-  { id: "2026-12-31_story-aviso-anonuevo", tipo: "story", tema: "green", pill: "AVISO DE HORARIO", fecha: "Jueves 31 de diciembre", titulo: "Hoy atendemos **hasta las 16:00**", texto: "Mañana, viernes 1 de enero, no operamos. Retomamos el sábado 2 de 08:30 a 12:00.", pildora: "Hoy hasta las 16:00", icono: "clock" },
-  { id: "2027-01-01_story-anonuevo", tipo: "story", tema: "graf", pill: "FERIADO EN CHILE", fecha: "Viernes 1 de enero", titulo: "Feliz **Año Nuevo**", texto: "Hoy no operamos. Volvemos mañana, sábado 2 de enero, de 08:30 a 12:00.", pildora: "Volvemos sábado 08:30", icono: "heart" },
-  { id: "2027-01-01_feed-anonuevo", tipo: "feed", photo: "fer_anonuevo", pos: "50% 45%", pill: "FERIADO EN CHILE", fecha: "Viernes 1 de enero", titulo: "Feliz **Año Nuevo**", cardTitulo: "Hoy **no operamos**", cardTexto: "Volvemos mañana, sábado 2 de enero, de 08:30 a 12:00.", motivo: "Gracias por confiar en Giros del Sur. ¡Que este nuevo año venga lleno de reencuentros!",
-    caption: `Feliz Año Nuevo 🎆💚\n\nGracias por confiar en Giros del Sur. ¡Que este nuevo año venga lleno de reencuentros!\n\nHoy viernes 1 de enero, feriado en Chile, no operamos. Volvemos mañana sábado 2 de 08:30 a 12:00.\n\n👉 Cotiza en girosdelsur.com\n\n${TAGS} #AñoNuevo` },
-  { id: "2027-01-02_story-horario", tipo: "story", tema: "cream", pill: "HORARIO ESPECIAL", fecha: "Sábado 2 de enero", titulo: "Hoy atendemos **hasta las 12:00**", texto: "Estamos operativos de 08:30 a 12:00. Cotiza y envía con tiempo en girosdelsur.com.", pildora: "08:30 a 12:00", icono: "clock" },
+  { id: "2026-12-24_story-aviso-navidad", tipo: "story", tema: "green", pill: "AVISO DE HORARIO", fecha: "Jueves 24 de diciembre", titulo: "Hoy atendemos **hasta las 18:00**", texto: "Mañana, viernes 25, es Navidad y no operamos. Retomamos el sábado 26 de 08:30 a 16:00.", pildora: "Hoy hasta las 18:00", icono: "clock" },
+  { id: "2026-12-25_story-navidad", tipo: "story", tema: "graf", pill: "FERIADO EN CHILE", fecha: "Viernes 25 de diciembre", titulo: "Feliz **Navidad**", texto: "Hoy no operamos. Que la pases junto a los tuyos. Volvemos mañana, sábado 26, de 08:30 a 16:00.", pildora: "Volvemos sábado 08:30", icono: "heart" },
+  { id: "2026-12-25_feed-navidad", tipo: "feed", photo: "fer_navidad", pos: "50% 40%", pill: "FERIADO EN CHILE", fecha: "Viernes 25 de diciembre", titulo: "Feliz **Navidad**", cardTitulo: "Hoy **no operamos**", cardTexto: "Volvemos mañana, sábado 26 de diciembre, de 08:30 a 16:00.", motivo: "Desde Giros del Sur te deseamos una Navidad llena de unión y cariño junto a los tuyos.",
+    caption: `Feliz Navidad 🎄💚\n\nDesde Giros del Sur te deseamos una Navidad llena de unión y cariño junto a los tuyos.\n\nHoy viernes 25 de diciembre, feriado en Chile, no operamos. Volvemos mañana sábado 26 de 08:30 a 16:00.\n\n👉 Cotiza en girosdelsur.com\n\n${TAGS} #Navidad` },
+  { id: "2026-12-26_story-horario", tipo: "story", tema: "cream", pill: "HORARIO NORMAL", fecha: "Sábado 26 de diciembre", titulo: "Hoy atendemos en **horario normal**", texto: "Estamos operativos de 08:30 a 16:00. Cotiza y envía en girosdelsur.com.", pildora: "08:30 a 16:00", icono: "clock" },
+  { id: "2026-12-31_story-aviso-anonuevo", tipo: "story", tema: "green", pill: "AVISO DE HORARIO", fecha: "Jueves 31 de diciembre", titulo: "Hoy atendemos **hasta las 18:00**", texto: "Mañana, viernes 1 de enero, no operamos. Retomamos el sábado 2 de 08:30 a 16:00.", pildora: "Hoy hasta las 18:00", icono: "clock" },
+  { id: "2027-01-01_story-anonuevo", tipo: "story", tema: "graf", pill: "FERIADO EN CHILE", fecha: "Viernes 1 de enero", titulo: "Feliz **Año Nuevo**", texto: "Hoy no operamos. Volvemos mañana, sábado 2 de enero, de 08:30 a 16:00.", pildora: "Volvemos sábado 08:30", icono: "heart" },
+  { id: "2027-01-01_feed-anonuevo", tipo: "feed", photo: "fer_anonuevo", pos: "50% 45%", pill: "FERIADO EN CHILE", fecha: "Viernes 1 de enero", titulo: "Feliz **Año Nuevo**", cardTitulo: "Hoy **no operamos**", cardTexto: "Volvemos mañana, sábado 2 de enero, de 08:30 a 16:00.", motivo: "Gracias por confiar en Giros del Sur. ¡Que este nuevo año venga lleno de reencuentros!",
+    caption: `Feliz Año Nuevo 🎆💚\n\nGracias por confiar en Giros del Sur. ¡Que este nuevo año venga lleno de reencuentros!\n\nHoy viernes 1 de enero, feriado en Chile, no operamos. Volvemos mañana sábado 2 de 08:30 a 16:00.\n\n👉 Cotiza en girosdelsur.com\n\n${TAGS} #AñoNuevo` },
+  { id: "2027-01-02_story-horario", tipo: "story", tema: "cream", pill: "HORARIO NORMAL", fecha: "Sábado 2 de enero", titulo: "Hoy atendemos en **horario normal**", texto: "Estamos operativos de 08:30 a 16:00. Cotiza y envía en girosdelsur.com.", pildora: "08:30 a 16:00", icono: "clock" },
 ];
 
 if (process.argv[1]?.endsWith("cierres.mjs")) {
   for (const p of PIEZAS) {
-    const out = `content/cierres-v2/${p.id}.jpg`;
+    const out = `content/cierres-v3/${p.id}.jpg`;
     await renderPage(p.tipo === "story" ? story(p) : feed(p), { width: 1080, height: p.tipo === "story" ? 1920 : 1350, out });
     console.log("ok", p.id);
   }
